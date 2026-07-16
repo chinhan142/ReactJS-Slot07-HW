@@ -1,0 +1,263 @@
+/* Container chính */
+.app-main {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+  border-bottom: 2px dashed var(--border);
+  padding-bottom: 24px;
+}
+
+.app-header h1 {
+  font-size: 32px;
+  margin-bottom: 12px;
+  color: var(--text-h);
+}
+
+.app-desc {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Demo Panel Card (Bảng điều khiển) */
+.demo-panel {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.demo-header h3 {
+  margin: 0 0 8px 0;
+  font-size: 22px;
+  color: var(--text-h);
+}
+
+.demo-subtitle {
+  font-size: 14.5px;
+  color: var(--text);
+  margin: 0;
+}
+
+/* Button Group layout */
+.button-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Buttons style */
+.btn {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-success {
+  background-color: #10b981;
+  color: #ffffff;
+}
+.btn-success:hover {
+  background-color: #0d9488;
+}
+
+.btn-warning {
+  background-color: #f59e0b;
+  color: #ffffff;
+}
+.btn-warning:hover {
+  background-color: #d97706;
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+.btn-danger:hover {
+  background-color: #dc2626;
+}
+
+.btn-dark {
+  background-color: #4b5563;
+  color: #ffffff;
+}
+.btn-dark:hover {
+  background-color: #374151;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn-outline:hover {
+  background-color: var(--code-bg);
+  border-color: var(--text);
+}
+
+/* Action Log badge */
+.action-info {
+  background: var(--code-bg);
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 15px;
+  border-left: 4px solid var(--accent);
+}
+
+.action-badge {
+  font-family: var(--mono);
+  background-color: var(--accent-bg);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 13.5px;
+  margin-left: 6px;
+}
+
+/* Result Screen */
+.result-section h4 {
+  margin: 0 0 10px 0;
+  font-size: 16px;
+  color: var(--text-h);
+}
+
+.response-box {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--text-h);
+  overflow-x: auto;
+  max-height: 250px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.response-loading {
+  border-left: 4px solid var(--accent);
+}
+.response-success {
+  border-left: 4px solid #10b981;
+}
+.response-error {
+  border-left: 4px solid #ef4444;
+}
+
+/* Control section centering */
+.control-section {
+  display: flex;
+  justify-content: flex-start;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+/* --- TOAST SYSTEM (Hệ thống Toast góc màn hình) --- */
+.toast-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9999;
+  max-width: 360px;
+  width: calc(100% - 48px);
+}
+
+.toast-item {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 5px solid #ef4444; /* Default warning red */
+  border-radius: 8px;
+  padding: 14px 18px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+/* Dark mode overrides for toasts if system is dark */
+@media (prefers-color-scheme: dark) {
+  .toast-item {
+    background-color: #1f2028;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.toast-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toast-badge {
+  font-size: 11px;
+  font-weight: 700;
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  padding: 3px 8px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.toast-close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text);
+  padding: 0;
+  line-height: 1;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+}
+
+.toast-close-btn:hover {
+  opacity: 1;
+  color: var(--text-h);
+}
+
+.toast-body {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-h);
+}
+
+/* Animatioin slide in */
+@keyframes slideIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
